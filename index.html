@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خانه هوشمند - پرزنتیشن اینترنت اشیا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;900&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e40af;
+            --primary-light: #3b82f6;
+            --primary-dark: #1e3a8a;
+            --accent: #f59e0b;
+            --bg-dark: #0f172a;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-light: #cbd5e1;
+            --shadow: rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: var(--text-dark);
+            overflow: hidden;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* Animated background particles */
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            animation: float 20s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(100px, -50px); }
+            50% { transform: translate(-50px, -100px); }
+            75% { transform: translate(-100px, 50px); }
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .slide {
+            width: 96vw;
+            height: 94vh;
+            max-width: 1800px;
+            max-height: 1200px;
+            background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: absolute;
+            display: none;
+            flex-direction: column;
+            padding: 35px 50px;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            display: flex;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .slide-header {
+            border-right: 6px solid var(--primary);
+            padding-right: 25px;
+            margin-bottom: 35px;
+        }
+
+        .slide-title {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+            font-family: 'IBM Plex Sans Arabic', 'Vazirmatn', sans-serif;
+        }
+
+        .slide-subtitle {
+            font-size: 1.3rem;
+            color: #64748b;
+            font-weight: 400;
+        }
+
+        .slide-content {
+            flex: 1;
+            overflow-y: auto;
+            padding-left: 5px;
+        }
+
+        .slide-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .slide-content::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+
+        .slide-content::-webkit-scrollbar-thumb {
+            background: var(--primary-light);
+            border-radius: 10px;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin: 30px 0 18px 0;
+            font-weight: 700;
+        }
+
+        p, li {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: var(--text-dark);
+            margin-bottom: 14px;
+        }
+
+        ul {
+            list-style: none;
+            padding-right: 0;
+        }
+
+        li {
+            padding-right: 30px;
+            position: relative;
+            margin-bottom: 14px;
+        }
+
+        li::before {
+            content: "◆";
+            color: var(--accent);
+            font-size: 1.2rem;
+            position: absolute;
+            right: 0;
+            top: 2px;
+        }
+
+        .nested-list {
+            margin-top: 10px;
+            margin-right: 25px;
+        }
+
+        .nested-list li::before {
+            content: "▸";
+            color: var(--primary-light);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 22px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        th, td {
+            padding: 18px 20px;
+            text-align: right;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        tr:hover {
+            background-color: #e0f2fe;
+            transition: background-color 0.2s;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #dbeafe 0%, #e0f2fe 100%);
+            border-right: 4px solid var(--primary);
+            padding: 22px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.1);
+        }
+
+        .diagram {
+            width: 100%;
+            max-width: 900px;
+            margin: 28px auto;
+            padding: 28px;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .diagram img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .architecture-diagram {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 25px;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-radius: 16px;
+            margin: 22px 0;
+        }
+
+        .layer-box {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            min-width: 140px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .layer-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.2);
+        }
+
+        .layer-box h4 {
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .layer-box p {
+            font-size: 0.95rem;
+            color: #64748b;
+            margin: 0;
+        }
+
+        .arrow {
+            font-size: 2rem;
+            color: var(--primary-light);
+            margin: 0 10px;
+        }
+
+        /* Navigation controls */
+        .nav-controls {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            z-index: 100;
+            background: rgba(15, 23, 42, 0.15);
+            padding: 15px 30px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .nav-controls:hover {
+            background: rgba(15, 23, 42, 0.95);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .nav-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+            opacity: 0.6;
+        }
+
+        .nav-controls:hover .nav-btn {
+            opacity: 1;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background: var(--primary-light);
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            min-width: 80px;
+            text-align: center;
+            opacity: 0.5;
+            transition: opacity 0.3s;
+        }
+
+        .nav-controls:hover .slide-counter {
+            opacity: 1;
+        }
+
+        .fullscreen-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-family: 'Vazirmatn', sans-serif;
+            opacity: 0.6;
+        }
+
+        .nav-controls:hover .fullscreen-btn {
+            opacity: 1;
+        }
+
+        .fullscreen-btn:hover {
+            background: #d97706;
+            transform: scale(1.05);
+        }
+
+        /* Title slide special styling */
+        .title-slide {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #06b6d4 100%);
+            color: white;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .title-slide .main-title {
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .title-slide .subtitle {
+            font-size: 2rem;
+            font-weight: 300;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .title-slide .icon {
+            font-size: 5rem;
+            margin-bottom: 30px;
+            animation: bounceIn 1s ease-out 0.4s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Progress bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 5px;
+            background: var(--primary);
+            transition: width 0.3s;
+            z-index: 1000;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        /* Smart home system diagram */
+        .system-diagram {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin: 22px 0;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .system-row {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .device-icon {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            min-width: 120px;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .device-icon:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.2);
+        }
+
+        .device-icon .emoji {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .device-icon .label {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .hub-center {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 50%;
+            width: 180px;
+            height: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 40px rgba(59, 130, 246, 0.4);
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 10px 40px rgba(59, 130, 246, 0.4);
+            }
+            50% {
+                box-shadow: 0 10px 60px rgba(59, 130, 246, 0.6);
+            }
+        }
+
+        .hub-center .emoji {
+            font-size: 4rem;
+            margin-bottom: 10px;
+        }
+
+        .hub-center .label {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        /* Key feature badges */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
+            margin: 22px 0;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            padding: 22px;
+            border-radius: 12px;
+            border-right: 4px solid var(--accent);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.15);
+        }
+
+        .feature-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h4 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Warning/Important boxes */
+        .warning-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-right: 4px solid #f59e0b;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .danger-box {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            border-right: 4px solid #ef4444;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .success-box {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            border-right: 4px solid #10b981;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        /* Responsive design */
+        @media (max-width: 1024px) {
+            .slide {
+                padding: 30px 40px;
+            }
+            
+            .slide-title {
+                font-size: 2.2rem;
+            }
+
+            .title-slide .main-title {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 25px;
+                width: 95vw;
+                height: 95vh;
+            }
+
+            .slide-title {
+                font-size: 1.8rem;
+            }
+
+            .title-slide .main-title {
+                font-size: 2.5rem;
+            }
+
+            h3 {
+                font-size: 1.4rem;
+            }
+
+            p, li {
+                font-size: 1rem;
+            }
+
+            .nav-controls {
+                bottom: 20px;
+                padding: 10px 20px;
+            }
+
+            .nav-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background particles -->
+    <div class="bg-particles">
+        <div class="particle" style="left: 10%; top: 20%; animation-delay: 0s;"></div>
+        <div class="particle" style="left: 80%; top: 30%; animation-delay: 2s;"></div>
+        <div class="particle" style="left: 40%; top: 60%; animation-delay: 4s;"></div>
+        <div class="particle" style="left: 70%; top: 80%; animation-delay: 6s;"></div>
+        <div class="particle" style="left: 20%; top: 70%; animation-delay: 3s;"></div>
+        <div class="particle" style="left: 90%; top: 50%; animation-delay: 5s;"></div>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <div class="presentation-container">
+        <!-- Slide 0: Title -->
+        <div class="slide title-slide active">
+            <div class="icon">🏠</div>
+            <h1 class="main-title">خانه هوشمند</h1>
+            <p class="subtitle">تحقیق جامع و تخصصی - اینترنت اشیا (IoT)</p>
+            <p class="subtitle" style="font-size: 1.3rem; margin-top: 30px;">Smart Home: The Future of Living</p>
+            
+            <div style="margin-top: 60px; background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(10px); padding: 30px; border-radius: 16px; max-width: 700px; margin-left: auto; margin-right: auto;">
+                <p style="font-size: 1.4rem; font-weight: 700; margin-bottom: 20px; opacity: 1;">دانشگاه آزاد اسلامی واحد تبریز</p>
+                <p style="font-size: 1.2rem; font-weight: 600; margin-bottom: 25px; opacity: 0.95;">درس: اینترنت اشیا</p>
+                <p style="font-size: 1.1rem; font-weight: 600; margin-bottom: 12px; opacity: 0.9;">اعضای تیم:</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 1.05rem; opacity: 0.95;">
+                    <p style="margin: 0;">حسین عدل‌آوران</p>
+                    <p style="margin: 0;">فراز بهجت</p>
+                    <p style="margin: 0;">آرتین آروینی</p>
+                    <p style="margin: 0;">امیر جلالی</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 1: مقدمه و تعاریف کلیدی -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">مقدمه و تعاریف کلیدی</h2>
+                <p class="slide-subtitle">Introduction & Key Definitions</p>
+            </div>
+            <div class="slide-content">
+                <h3>🔍 خانه هوشمند (Smart Home) چیست؟</h3>
+                
+                <div class="highlight-box">
+                    <p style="font-size: 1.2rem; font-weight: 600; color: var(--primary);">
+                        تعریف آکادمیک (Domotics): سیستمی خودکار، توزیع‌شده و چندعاملی (Multi-Agent) برای نظارت و کنترل تجهیزات ساختمانی
+                    </p>
+                </div>
+
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="icon">🎯</div>
+                        <h4>هدف اصلی</h4>
+                        <p>افزایش راحتی، صرفه‌جویی در انرژی و ارتقاء سطح زندگی</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">🌐</div>
+                        <h4>ارتباط با IoT</h4>
+                        <p>خانه هوشمند = زیرمجموعه‌ای از اینترنت اشیا</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">⚡</div>
+                        <h4>تکنولوژی</h4>
+                        <p>اتصال دستگاه‌های فیزیکی به اینترنت برای تبادل داده</p>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 40px;">📱 سیستم‌های قابل کنترل</h3>
+                <ul>
+                    <li>سیستم گرمایشی و سرمایشی (HVAC)</li>
+                    <li>روشنایی هوشمند و کنترل شدت نور</li>
+                    <li>امنیت (دوربین، قفل، دزدگیر)</li>
+                    <li>لوازم خانگی (یخچال، ماشین لباسشویی، ...)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 2: نسل‌های هوشمندی -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">نسل‌های هوشمندی و مدل بلوغ</h2>
+                <p class="slide-subtitle">Generations & Maturity Model</p>
+            </div>
+            <div class="slide-content">
+                <h3>📈 سیر تحول تکنولوژی خانه هوشمند</h3>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>نسل</th>
+                            <th>دوره زمانی</th>
+                            <th>ویژگی کلیدی</th>
+                            <th>پروتکل/نمونه</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="font-weight: 700; color: var(--primary);">نسل اول</td>
+                            <td>دهه ۱۹۷۰</td>
+                            <td>کنترل از راه دور ساده</td>
+                            <td>X10 Protocol</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 700; color: var(--primary);">نسل دوم</td>
+                            <td>دهه ۱۹۹۰</td>
+                            <td>شبکه‌های محلی سیمی</td>
+                            <td>KNX, LonWorks</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 700; color: var(--primary);">نسل سوم</td>
+                            <td>دهه ۲۰۰۰</td>
+                            <td>شبکه‌های بی‌سیم</td>
+                            <td>Zigbee, Z-Wave, Wi-Fi</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 700; color: var(--primary);">نسل چهارم</td>
+                            <td>۲۰۱۰ به بعد</td>
+                            <td>هوش مصنوعی و یادگیری</td>
+                            <td>AIoT, Thread, Matter</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 style="margin-top: 40px;">🎓 مدل بلوغ هوشمندی (Maturity Levels)</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="icon">1️⃣</div>
+                        <h4>سطح 1: کنترل دستی</h4>
+                        <p>کنترل از راه دور ساده</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">2️⃣</div>
+                        <h4>سطح 2: اتوماسیون</h4>
+                        <p>واکنش‌های IF/THEN</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">3️⃣</div>
+                        <h4>سطح 3: یادگیری</h4>
+                        <p>تشخیص الگوهای رفتاری</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">4️⃣</div>
+                        <h4>سطح 4: خودمدیری</h4>
+                        <p>تعامل با Smart Grid</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: معماری فنی -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">معماری فنی سیستم</h2>
+                <p class="slide-subtitle">Technical Architecture</p>
+            </div>
+            <div class="slide-content">
+                <h3>🏗️ مدل ۵ لایه‌ای IoT</h3>
+                
+                <div class="architecture-diagram">
+                    <div class="layer-box">
+                        <h4>لایه ادراک</h4>
+                        <p>Perception</p>
+                        <p style="font-size: 0.85rem; margin-top: 5px;">سنسورها</p>
+                    </div>
+                    <div class="arrow">←</div>
+                    <div class="layer-box">
+                        <h4>لایه شبکه</h4>
+                        <p>Network</p>
+                        <p style="font-size: 0.85rem; margin-top: 5px;">انتقال داده</p>
+                    </div>
+                    <div class="arrow">←</div>
+                    <div class="layer-box">
+                        <h4>لایه پردازش</h4>
+                        <p>Processing</p>
+                        <p style="font-size: 0.85rem; margin-top: 5px;">تحلیل</p>
+                    </div>
+                    <div class="arrow">←</div>
+                    <div class="layer-box">
+                        <h4>لایه کاربرد</h4>
+                        <p>Application</p>
+                        <p style="font-size: 0.85rem; margin-top: 5px;">سرویس‌ها</p>
+                    </div>
+                    <div class="arrow">←</div>
+                    <div class="layer-box">
+                        <h4>کسب‌وکار</h4>
+                        <p>Business</p>
+                        <p style="font-size: 0.85rem; margin-top: 5px;">ارزش‌آفرینی</p>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 40px;">🔌 نقش گیت‌وی (Hub/Gateway)</h3>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="icon">🔄</div>
+                        <h4>ترجمه پروتکل</h4>
+                        <p>تبدیل Zigbee به Wi-Fi و بالعکس</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">🔒</div>
+                        <h4>امنیت</h4>
+                        <p>مدیریت هویت و رمزنگاری</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">⚡</div>
+                        <h4>پردازش محلی</h4>
+                        <p>Edge Computing برای کاهش تأخیر</p>
+                    </div>
+                </div>
+
+                <div class="success-box">
+                    <p style="font-weight: 600;">💡 نکته مهم: گیت‌وی قلب تپنده خانه هوشمند است که همه دستگاه‌ها را به هم متصل می‌کند</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Edge vs Cloud -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">رایانش لبه‌ای در برابر ابری</h2>
+                <p class="slide-subtitle">Edge Computing vs. Cloud Computing</p>
+            </div>
+            <div class="slide-content">
+                <h3>☁️ مقایسه دو رویکرد پردازشی</h3>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ویژگی</th>
+                            <th>رایانش لبه‌ای (Edge)</th>
+                            <th>رایانش ابری (Cloud)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>محل پردازش</strong></td>
+                            <td>در هاب/دستگاه محلی</td>
+                            <td>در دیتاسنتر مرکزی</td>
+                        </tr>
+                        <tr>
+                            <td><strong>تاخیر (Latency)</strong></td>
+                            <td>بسیار پایین (&lt;10ms)</td>
+                            <td>متوسط تا بالا (50-200ms)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>وابستگی به اینترنت</strong></td>
+                            <td>عملکرد آفلاین دارد</td>
+                            <td>نیاز به اتصال دائمی</td>
+                        </tr>
+                        <tr>
+                            <td><strong>قدرت پردازش</strong></td>
+                            <td>محدود</td>
+                            <td>نامحدود</td>
+                        </tr>
+                        <tr>
+                            <td><strong>حریم خصوصی</strong></td>
+                            <td>داده‌ها محلی می‌مانند</td>
+                            <td>داده‌ها به سرور ارسال می‌شوند</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 style="margin-top: 40px;">🎯 کاربردهای هر رویکرد</h3>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin: 25px 0;">
+                    <div class="highlight-box">
+                        <h4 style="color: var(--primary); margin-bottom: 15px;">Edge Computing</h4>
+                        <ul>
+                            <li>تشخیص چهره فوری</li>
+                            <li>کنترل امنیتی زمان‌واقعی</li>
+                            <li>واکنش سریع به خطرات</li>
+                            <li>حفظ حریم خصوصی</li>
+                        </ul>
+                    </div>
+                    <div class="highlight-box">
+                        <h4 style="color: var(--primary); margin-bottom: 15px;">Cloud Computing</h4>
+                        <ul>
+                            <li>تحلیل کلان داده</li>
+                            <li>یادگیری ماشین پیچیده</li>
+                            <li>ذخیره‌سازی طولانی‌مدت</li>
+                            <li>دسترسی از هر جا</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="success-box">
+                    <p style="font-weight: 700; font-size: 1.15rem;">🚀 رویکرد ترکیبی (Hybrid): استفاده از Edge برای سرعت + Cloud برای هوش = بهترین تجربه کاربری</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: پروتکل‌های LPWA -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">پروتکل‌های توان پایین</h2>
+                <p class="slide-subtitle">Low Power Wide Area (LPWA) Protocols</p>
+            </div>
+            <div class="slide-content">
+                <h3>📡 استانداردهای ارتباطی کم‌مصرف</h3>
+
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="icon">🔵</div>
+                        <h4>Zigbee (802.15.4)</h4>
+                        <p><strong>مکانیسم:</strong> شبکه مِش (Mesh Network)</p>
+                        <p><strong>برد:</strong> 10-100 متر</p>
+                        <p><strong>مزیت:</strong> عمر باتری چند ساله</p>
+                        <p><strong>کاربرد:</strong> لامپ‌های هوشمند، سنسورها</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="icon">🟣</div>
+                        <h4>Z-Wave</h4>
+                        <p><strong>مکانیسم:</strong> شبکه مِش</p>
+                        <p><strong>برد:</strong> 30 متر</p>
+                        <p><strong>مزیت:</strong> تداخل کمتر از Wi-Fi</p>
+                        <p><strong>کاربرد:</strong> قفل‌های هوشمند، ترموستات</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="icon">🟢</div>
+                        <h4>Thread</h4>
+                        <p><strong>مکانیسم:</strong> 6LoWPAN + IPv6</p>
+                        <p><strong>برد:</strong> مشابه Zigbee</p>
+                        <p><strong>مزیت:</strong> آدرس‌دهی IP مستقیم</p>
+                        <p><strong>کاربرد:</strong> دستگاه‌های سازگار با Matter</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="icon">🔶</div>
+                        <h4>6LoWPAN</h4>
+                        <p><strong>مکانیسم:</strong> فشرده‌سازی IPv6</p>
+                        <p><strong>برد:</strong> متغیر</p>
+                        <p><strong>مزیت:</strong> افزایش مقیاس‌پذیری</p>
+                        <p><strong>کاربرد:</strong> زیرساخت Thread</p>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 40px;">⚡ چرا توان پایین مهم است؟</h3>
+                <ul>
+                    <li>کاهش هزینه نگهداری (تعویض باتری به ندرت)</li>
+                    <li>امکان استقرار در مکان‌های دورافتاده</li>
+                    <li>پایداری محیط‌زیستی</li>
+                    <li>افزایش تعداد دستگاه‌های قابل نصب</li>
+                </ul>
+
+                <div class="warning-box">
+                    <p style="font-weight: 600;">⚠️ توجه: انتخاب پروتکل بستگی به نیاز پروژه دارد - Zigbee برای حسگرها، Thread برای آینده‌نگری</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: لایه‌های کاربرد و Matter -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">پروتکل‌های نرم‌افزاری و Matter</h2>
+                <p class="slide-subtitle">Application Layer & Matter Standard</p>
+            </div>
+            <div class="slide-content">
+                <h3>📨 پروتکل‌های لایه کاربرد</h3>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin: 25px 0;">
+                    <div class="feature-card">
+                        <div class="icon">📬</div>
+                        <h4>MQTT</h4>
+                        <p style="margin-bottom: 10px;"><strong>نام کامل:</strong> Message Queuing Telemetry Transport</p>
+                        <p><strong>الگو:</strong> Publish/Subscribe</p>
+                        <p><strong>مزایا:</strong></p>
+                        <ul class="nested-list">
+                            <li>بسیار سبک و کم‌حجم</li>
+                            <li>مناسب برای شبکه‌های ضعیف</li>
+                            <li>مقیاس‌پذیری بالا</li>
+                        </ul>
+                        <p style="margin-top: 10px;"><strong>کاربرد:</strong> سنسورهای IoT، اطلاع‌رسانی</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="icon">🌐</div>
+                        <h4>CoAP</h4>
+                        <p style="margin-bottom: 10px;"><strong>نام کامل:</strong> Constrained Application Protocol</p>
+                        <p><strong>الگو:</strong> RESTful (مانند HTTP)</p>
+                        <p><strong>مزایا:</strong></p>
+                        <ul class="nested-list">
+                            <li>سازگار با وب</li>
+                            <li>مناسب دستگاه‌های محدود</li>
+                            <li>پشتیبانی از UDP</li>
+                        </ul>
+                        <p style="margin-top: 10px;"><strong>کاربرد:</strong> دستگاه‌های کم‌توان با نیاز به REST API</p>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 40px;">🎯 استاندارد Matter - آینده خانه هوشمند</h3>
+
+                <div class="highlight-box" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);">
+                    <h4 style="font-size: 1.4rem; color: #92400e; margin-bottom: 15px;">🏆 Matter چیست؟</h4>
+                    <p style="font-size: 1.1rem; line-height: 1.8;">
+                        <strong>Matter</strong> یک لایه معنایی (Semantic Layer) واحد است که توسط بزرگترین شرکت‌های تکنولوژی (Apple, Google, Amazon, Samsung) توسعه یافته و حل می‌کند مشکل <strong>ناسازگاری برندها</strong> را.
+                    </p>
+                </div>
+
+                <div class="feature-grid" style="margin-top: 25px;">
+                    <div class="feature-card">
+                        <div class="icon">🔓</div>
+                        <h4>همگام‌سازی کامل</h4>
+                        <p>یک دستگاه با همه پلتفرم‌ها کار می‌کند</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">🛡️</div>
+                        <h4>امنیت قوی</h4>
+                        <p>رمزنگاری سطح بالا از ابتدا</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">🚀</div>
+                        <h4>آینده‌نگر</h4>
+                        <p>استاندارد غالب دهه آینده</p>
+                    </div>
+                </div>
+
+                <div class="success-box">
+                    <p style="font-weight: 700;">💡 Matter + Thread = ترکیب طلایی برای خانه هوشمند آینده</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: مدیریت انرژی -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">مدیریت انرژی و سخت‌افزار</h2>
+                <p class="slide-subtitle">Energy Management & Advanced Hardware</p>
+            </div>
+            <div class="slide-content">
+                <h3>🔋 تکنیک‌های افزایش عمر باتری</h3>
+
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="icon">😴</div>
+                        <h4>Deep Sleep Modes</h4>
+                        <p>حالت‌های خواب عمیق که مصرف را به کمتر از 1 میکروآمپر می‌رسانند</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">⏱️</div>
+                        <h4>Duty Cycle</h4>
+                        <p>فعال شدن دوره‌ای (مثلاً هر 5 دقیقه یک بار) به جای مداوم</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">🌞</div>
+                        <h4>Energy Harvesting</h4>
+                        <p>برداشت انرژی از نور خورشید، حرارت یا لرزش</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">📊</div>
+                        <h4>Dynamic Power</h4>
+                        <p>تنظیم خودکار توان بر اساس نیاز</p>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 40px;">⚙️ کالیبراسیون سنسورها</h3>
+                <div class="highlight-box">
+                    <p style="font-size: 1.1rem; line-height: 1.8;">
+                        سنسورها به مرور زمان دچار <strong>Drift</strong> (انحراف) می‌شوند. برای حفظ دقت:
+                    </p>
+                    <ul style="margin-top: 15px;">
+                        <li>تنظیم آفست (Offset Calibration) هر 6 ماه</li>
+                        <li>استفاده از سنسورهای مرجع برای مقایسه</li>
+                        <li>کالیبراسیون خودکار با استفاده از الگوریتم‌های AI</li>
+                    </ul>
+                </div>
+
+                <h3 style="margin-top: 40px;">♻️ منابع انرژی جایگزین</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>منبع</th>
+                            <th>توان خروجی</th>
+                            <th>کاربرد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>پنل خورشیدی کوچک</td>
+                            <td>10-100 میلی‌وات</td>
+                            <td>سنسورهای بیرونی</td>
+                        </tr>
+                        <tr>
+                            <td>برداشت حرارتی (Thermal)</td>
+                            <td>1-10 میلی‌وات</td>
+                            <td>سنسورهای نزدیک منابع گرما</td>
+                        </tr>
+                        <tr>
+                            <td>برداشت لرزشی (Vibration)</td>
+                            <td>0.1-1 میلی‌وات</td>
+                            <td>سنسورهای روی موتورها</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="warning-box">
+                    <p style="font-weight: 600;">⚠️ نکته: مدیریت توان اولویت شماره ۱ در طراحی IoT است - باتری که زود تمام شود، تجربه کاربری را خراب می‌کند</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: HEMS و HCL -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">کاربردهای تخصصی</h2>
+                <p class="slide-subtitle">HEMS & Human-Centric Lighting</p>
+            </div>
+            <div class="slide-content">
+                <h3>⚡ سیستم مدیریت انرژی خانگی (HEMS)</h3>
+                
+                <div class="highlight-box" style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);">
+                    <h4 style="font-size: 1.3rem; color: var(--primary); margin-bottom: 15px;">Home Energy Management System</h4>
+                    <p style="font-size: 1.1rem;">
+                        سیستمی هوشمند برای بهینه‌سازی مصرف برق خانه با تعامل با شبکه برق شهری (Smart Grid)
+                    </p>
+                </div>
+
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="icon">📊</div>
+                        <h4>نظارت لحظه‌ای</h4>
+                        <p>مشاهده مصرف برق هر دستگاه به صورت زنده</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">🎯</div>
+                        <h4>Demand Response</h4>
+                        <p>کاهش خودکار مصرف در ساعات پیک</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">💰</div>
+                        <h4>صرفه‌جویی هزینه</h4>
+                        <p>استفاده از برق در ساعات ارزان‌تر</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">🔋</div>
+                        <h4>مدیریت باتری</h4>
+                        <p>شارژ خودرو یا باتری خانگی در زمان مناسب</p>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 40px;">💡 روشنایی متمرکز بر انسان (HCL)</h3>
+                
+                <div class="system-diagram">
+                    <h4 style="text-align: center; color: var(--primary); margin-bottom: 25px; font-size: 1.4rem;">
+                        تنظیم نور بر اساس ریتم شبانه‌روزی (Circadian Rhythm)
+                    </h4>
+                    
+                    <div style="display: flex; justify-content: space-around; align-items: center; margin: 30px 0;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 4rem; margin-bottom: 10px;">🌅</div>
+                            <div style="background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%); padding: 20px; border-radius: 12px;">
+                                <h4 style="color: #0369a1; margin-bottom: 10px;">صبح (6-12)</h4>
+                                <p style="margin: 0; font-weight: 600;">نور سرد (5000-6500K)</p>
+                                <p style="margin: 5px 0 0 0; font-size: 0.95rem; color: #475569;">افزایش هوشیاری و تمرکز</p>
+                            </div>
+                        </div>
+
+                        <div style="font-size: 3rem; color: var(--primary);">→</div>
+
+                        <div style="text-align: center;">
+                            <div style="font-size: 4rem; margin-bottom: 10px;">☀️</div>
+                            <div style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); padding: 20px; border-radius: 12px;">
+                                <h4 style="color: #92400e; margin-bottom: 10px;">ظهر (12-17)</h4>
+                                <p style="margin: 0; font-weight: 600;">نور خنثی (4000-5000K)</p>
+                                <p style="margin: 5px 0 0 0; font-size: 0.95rem; color: #475569;">حفظ انرژی و بهره‌وری</p>
+                            </div>
+                        </div>
+
+                        <div style="font-size: 3rem; color: var(--accent);">→</div>
+
+                        <div style="text-align: center;">
+                            <div style="font-size: 4rem; margin-bottom: 10px;">🌙</div>
+                            <div style="background: linear-gradient(135deg, #fed7aa 0%, #fdba74 100%); padding: 20px; border-radius: 12px;">
+                                <h4 style="color: #9a3412; margin-bottom: 10px;">شب (17-22)</h4>
+                                <p style="margin: 0; font-weight: 600;">نور گرم (2700-3000K)</p>
+                                <p style="margin: 5px 0 0 0; font-size: 0.95rem; color: #475569;">آمادگی برای خواب بهتر</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="success-box">
+                    <p style="font-weight: 700;">💡 تحقیقات نشان داده HCL می‌تواند کیفیت خواب را تا 25% بهبود بخشد</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: هوش مصنوعی -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">هوش مصنوعی و یادگیری ماشین</h2>
+                <p class="slide-subtitle">Artificial Intelligence & Machine Learning</p>
+            </div>
+            <div class="slide-content">
+                <h3>🤖 نگهداری پیش‌بینانه (Predictive Maintenance)</h3>
+
+                <div class="highlight-box">
+                    <h4 style="font-size: 1.3rem; color: var(--primary); margin-bottom: 15px;">چگونه کار می‌کند؟</h4>
+                    <ol style="font-size: 1.1rem; line-height: 2; padding-right: 30px;">
+                        <li>سنسورها مداوم داده جمع‌آوری می‌کنند (لرزش، صدا، دما)</li>
+                        <li>الگوریتم‌های ML الگوهای غیرطبیعی را تشخیص می‌دهند</li>
+                        <li>سیستم قبل از خرابی کامل هشدار می‌دهد</li>
+                        <li>زمان تعمیر بهینه پیشنهاد می‌شود</li>
+                    </ol>
+                </div>
+
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="icon">🔧</div>
+                        <h4>کاهش هزینه</h4>
+                        <p>جلوگیری از خرابی‌های سنگین و تعمیرات اضطراری گران</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">⏱️</div>
+                        <h4>افزایش عمر</h4>
+                        <p>دستگاه‌ها تا 30% بیشتر دوام می‌آورند</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">📈</div>
+                        <h4>بهینه‌سازی مداوم</h4>
+                        <p>سیستم مدام از داده‌های جدید یاد می‌گیرد</p>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 40px;">🌡️ پیش‌بینی دمای بهینه</h3>
+
+                <div class="system-diagram">
+                    <h4 style="text-align: center; color: var(--primary); margin-bottom: 20px;">استفاده از الگوریتم رگرسیون (Regression)</h4>
+                    
+                    <div style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); padding: 30px; border-radius: 12px; margin: 20px 0;">
+                        <p style="font-size: 1.1rem; line-height: 2; margin-bottom: 15px;">
+                            <strong>ورودی‌های مدل:</strong>
+                        </p>
+                        <ul style="margin-bottom: 20px;">
+                            <li>دمای بیرون</li>
+                            <li>رطوبت هوا</li>
+                            <li>تعداد افراد در خانه</li>
+                            <li>زمان روز و فصل</li>
+                            <li>میزان عایق‌کاری ساختمان</li>
+                        </ul>
+
+                        <p style="font-size: 1.1rem; line-height: 2; margin-bottom: 15px;">
+                            <strong>خروجی:</strong>
+                        </p>
+                        <ul>
+                            <li>زمان دقیق روشن شدن سیستم گرمایش/سرمایش</li>
+                            <li>دمای هدف برای کمترین مصرف انرژی</li>
+                            <li>پیش‌بینی هزینه ماهانه</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <p style="font-weight: 700;">⚠️ نکته امنیتی: الگوریتم‌های AI باید در برابر سوگیری (Bias) و حملات دشمنانه (Adversarial Attacks) محافظت شوند</p>
+                </div>
+
+                <div class="success-box">
+                    <p style="font-weight: 700;">🎯 خانه‌های هوشمند مجهز به AI می‌توانند تا 40% در مصرف انرژی صرفه‌جویی کنند</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: امنیت و چالش‌ها -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">امنیت، حریم خصوصی و چالش‌ها</h2>
+                <p class="slide-subtitle">Security, Privacy & Challenges</p>
+            </div>
+            <div class="slide-content">
+                <h3>🔒 تهدیدات امنیتی</h3>
+
+                <div class="feature-grid">
+                    <div class="feature-card" style="border-right-color: #ef4444;">
+                        <div class="icon">🤖</div>
+                        <h4>بات‌نت‌ها (Botnets)</h4>
+                        <p>دستگاه‌های هک شده برای حملات DDoS</p>
+                        <p style="margin-top: 10px; font-size: 0.95rem; color: #dc2626;"><strong>مثال:</strong> حمله Mirai در 2016</p>
+                    </div>
+                    <div class="feature-card" style="border-right-color: #ef4444;">
+                        <div class="icon">👁️</div>
+                        <h4>استراق سمع</h4>
+                        <p>دسترسی غیرمجاز به دوربین‌ها و میکروفون‌ها</p>
+                    </div>
+                    <div class="feature-card" style="border-right-color: #ef4444;">
+                        <div class="icon">💉</div>
+                        <h4>تزریق بدافزار</h4>
+                        <p>آلوده کردن شبکه از طریق دستگاه‌های ناامن</p>
+                    </div>
+                    <div class="feature-card" style="border-right-color: #ef4444;">
+                        <div class="icon">📡</div>
+                        <h4>رهگیری داده</h4>
+                        <p>شنود ارتباطات رمزنگاری نشده</p>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 40px;">🛡️ راهکارهای امنیتی</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>لایه</th>
+                            <th>راهکار</th>
+                            <th>مثال تکنولوژی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>دستگاه</strong></td>
+                            <td>رمزنگاری داده‌ها</td>
+                            <td>AES-256, TLS 1.3</td>
+                        </tr>
+                        <tr>
+                            <td><strong>شبکه</strong></td>
+                            <td>جداسازی شبکه IoT</td>
+                            <td>VLAN, Firewall</td>
+                        </tr>
+                        <tr>
+                            <td><strong>احراز هویت</strong></td>
+                            <td>تأیید دو مرحله‌ای</td>
+                            <td>2FA, Biometric</td>
+                        </tr>
+                        <tr>
+                            <td><strong>به‌روزرسانی</strong></td>
+                            <td>OTA Updates خودکار</td>
+                            <td>Secure Boot, Code Signing</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 style="margin-top: 40px;">⚖️ ملاحظات اخلاقی</h3>
+
+                <div class="danger-box">
+                    <h4 style="font-size: 1.2rem; color: #991b1b; margin-bottom: 15px;">خطرات سوگیری الگوریتمی</h4>
+                    <ul>
+                        <li>نقض حریم خصوصی از طریق جمع‌آوری داده بیش از حد</li>
+                        <li>عدم شفافیت در نحوه تصمیم‌گیری AI</li>
+                    </ul>
+                </div>
+
+                <h3 style="margin-top: 40px;">🔮 آینده: AIoT و Digital Twin</h3>
+
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="icon">🧠</div>
+                        <h4>AIoT</h4>
+                        <p>ادغام AI در سطح دستگاه (On-Device AI)</p>
+                        <p style="margin-top: 10px; font-size: 0.95rem;">تصمیم‌گیری بدون نیاز به Cloud</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">👥</div>
+                        <h4>Digital Twin</h4>
+                        <p>مدل مجازی خانه برای شبیه‌سازی</p>
+                        <p style="margin-top: 10px; font-size: 0.95rem;">تست سناریوها قبل از اجرا</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">🔗</div>
+                        <h4>Blockchain IoT</h4>
+                        <p>امنیت و شفافیت از طریق دفتر کل توزیع شده</p>
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <p style="font-weight: 700;">🚨 با رشد IoT، امنیت سایبری از یک انتخاب به یک ضرورت تبدیل شده است</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: دیاگرام سیستم -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">معماری کامل سیستم خانه هوشمند</h2>
+                <p class="slide-subtitle">Complete Smart Home System Architecture</p>
+            </div>
+            <div class="slide-content">
+                <div class="system-diagram">
+                    <h4 style="text-align: center; color: var(--primary); font-size: 1.5rem; margin-bottom: 30px;">
+                        اکوسیستم یکپارچه خانه هوشمند
+                    </h4>
+
+                    <!-- Internet & Router -->
+                    <div style="text-align: center; margin-bottom: 30px;">
+                        <div style="display: inline-block; background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); color: white; padding: 20px 40px; border-radius: 12px; font-size: 1.3rem; font-weight: 700;">
+                            🌐 اینترنت
+                        </div>
+                        <div style="margin: 15px 0; font-size: 2rem; color: var(--primary);">↓</div>
+                        <div style="display: inline-block; background: white; border: 3px solid var(--primary); padding: 20px 40px; border-radius: 12px;">
+                            <div style="font-size: 2.5rem; margin-bottom: 5px;">📡</div>
+                            <div style="font-weight: 700; color: var(--primary);">روتر / Gateway</div>
+                        </div>
+                    </div>
+
+                    <!-- Central Hub -->
+                    <div style="text-align: center; margin: 30px 0;">
+                        <div style="margin-bottom: 15px; font-size: 2rem; color: var(--primary);">↓</div>
+                        <div class="hub-center" style="margin: 0 auto;">
+                            <div class="emoji">🏠</div>
+                            <div class="label">هاب مرکزی</div>
+                            <div style="font-size: 0.9rem; margin-top: 5px; opacity: 0.9;">Smart Hub</div>
+                        </div>
+                    </div>
+
+                    <!-- Devices Grid -->
+                    <div style="margin-top: 30px;">
+                        <div class="system-row">
+                            <div class="device-icon">
+                                <div class="emoji">💡</div>
+                                <div class="label">روشنایی</div>
+                            </div>
+                            <div class="device-icon">
+                                <div class="emoji">🌡️</div>
+                                <div class="label">کنترل دما</div>
+                            </div>
+                            <div class="device-icon">
+                                <div class="emoji">📹</div>
+                                <div class="label">دوربین</div>
+                            </div>
+                            <div class="device-icon">
+                                <div class="emoji">🔐</div>
+                                <div class="label">قفل هوشمند</div>
+                            </div>
+                        </div>
+
+                        <div class="system-row">
+                            <div class="device-icon">
+                                <div class="emoji">🔌</div>
+                                <div class="label">پریز هوشمند</div>
+                            </div>
+                            <div class="device-icon">
+                                <div class="emoji">🚨</div>
+                                <div class="label">آشکارساز دود</div>
+                            </div>
+                            <div class="device-icon">
+                                <div class="emoji">📺</div>
+                                <div class="label">تلویزیون</div>
+                            </div>
+                            <div class="device-icon">
+                                <div class="emoji">🎵</div>
+                                <div class="label">صوتی</div>
+                            </div>
+                        </div>
+
+                        <div class="system-row">
+                            <div class="device-icon">
+                                <div class="emoji">💧</div>
+                                <div class="label">شیر آب</div>
+                            </div>
+                            <div class="device-icon">
+                                <div class="emoji">🪟</div>
+                                <div class="label">پرده اتوماتیک</div>
+                            </div>
+                            <div class="device-icon">
+                                <div class="emoji">☕</div>
+                                <div class="label">لوازم آشپزخانه</div>
+                            </div>
+                            <div class="device-icon">
+                                <div class="emoji">🚪</div>
+                                <div class="label">آیفون تصویری</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Control Interfaces -->
+                    <div style="margin-top: 40px; padding-top: 30px; border-top: 2px dashed #cbd5e1;">
+                        <h4 style="text-align: center; color: var(--primary); margin-bottom: 20px; font-size: 1.2rem;">
+                            روش‌های کنترل
+                        </h4>
+                        <div class="system-row">
+                            <div class="device-icon" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);">
+                                <div class="emoji">📱</div>
+                                <div class="label">اپلیکیشن موبایل</div>
+                            </div>
+                            <div class="device-icon" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);">
+                                <div class="emoji">🎤</div>
+                                <div class="label">کنترل صوتی</div>
+                            </div>
+                            <div class="device-icon" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);">
+                                <div class="emoji">💻</div>
+                                <div class="label">وب اپلیکیشن</div>
+                            </div>
+                            <div class="device-icon" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);">
+                                <div class="emoji">⌚</div>
+                                <div class="label">ساعت هوشمند</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="highlight-box" style="margin-top: 30px;">
+                    <p style="font-size: 1.1rem; text-align: center; font-weight: 600; color: var(--primary);">
+                        🔗 همه دستگاه‌ها از طریق پروتکل‌های Wi-Fi، Zigbee، Z-Wave یا Thread به هاب متصل می‌شوند
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: نتیجه‌گیری -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">نتیجه‌گیری و توصیه‌ها</h2>
+                <p class="slide-subtitle">Conclusion & Recommendations</p>
+            </div>
+            <div class="slide-content">
+                <h3>📌 خلاصه کلیدی</h3>
+
+                <div class="highlight-box" style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);">
+                    <p style="font-size: 1.2rem; line-height: 2; font-weight: 600; color: var(--primary-dark);">
+                        خانه هوشمند یک سیستم پیچیده چندلایه است که در تلاقی <strong>پروتکل‌های ارتباطی</strong>، 
+                        <strong>سخت‌افزار کم‌توان</strong>، <strong>رایانش لبه‌ای</strong> و <strong>هوش مصنوعی</strong> قرار دارد.
+                    </p>
+                </div>
+
+                <h3 style="margin-top: 40px;">🎯 توصیه‌ها به دانشجویان و توسعه‌دهندگان IoT</h3>
+
+                <div class="feature-grid">
+                    <div class="feature-card" style="border-right-color: #10b981;">
+                        <div class="icon">1️⃣</div>
+                        <h4>بر Thread و Matter تمرکز کنید</h4>
+                        <p>این پروتکل‌ها استاندارد آینده هستند</p>
+                    </div>
+                    <div class="feature-card" style="border-right-color: #10b981;">
+                        <div class="icon">2️⃣</div>
+                        <h4>Edge Computing را جدی بگیرید</h4>
+                        <p>پردازش محلی برای حریم خصوصی و سرعت حیاتی است</p>
+                    </div>
+                    <div class="feature-card" style="border-right-color: #10b981;">
+                        <div class="icon">3️⃣</div>
+                        <h4>امنیت از ابتدا (Security by Design)</h4>
+                        <p>امنیت نباید یک فکر بعدی باشد</p>
+                    </div>
+                    <div class="feature-card" style="border-right-color: #10b981;">
+                        <div class="icon">4️⃣</div>
+                        <h4>مدیریت انرژی</h4>
+                        <p>باتری که زود تمام می‌شود = تجربه کاربری بد</p>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 40px;">🛠️ پلتفرم‌های توصیه شده برای یادگیری</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>پلتفرم</th>
+                            <th>ویژگی</th>
+                            <th>مزیت برای یادگیری</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Home Assistant</strong></td>
+                            <td>متن‌باز، محلی</td>
+                            <td>معماری Edge Computing واقعی</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ESPHome</strong></td>
+                            <td>برای ESP32/ESP8266</td>
+                            <td>ساخت دستگاه IoT ارزان</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Node-RED</strong></td>
+                            <td>برنامه‌نویسی بصری</td>
+                            <td>یادگیری سریع اتوماسیون</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Zigbee2MQTT</strong></td>
+                            <td>پل Zigbee به MQTT</td>
+                            <td>درک عمیق پروتکل‌ها</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 style="margin-top: 40px;">🚀 آینده خانه هوشمند</h3>
+
+                <div class="success-box">
+                    <ul style="font-size: 1.1rem; line-height: 2;">
+                        <li><strong>۲۰۲۵-۲۰۲۷:</strong> انتشار گسترده Matter و یکپارچگی کامل برندها</li>
+                        <li><strong>۲۰۲۸-۲۰۳۰:</strong> AI در سطح دستگاه (AIoT) و خانه‌های کاملاً خودران</li>
+                        <li><strong>۲۰۳۰+:</strong> ادغام با شبکه برق هوشمند و خودروهای الکتریکی</li>
+                    </ul>
+                </div>
+
+                <div style="text-align: center; margin-top: 50px; padding: 30px; background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); border-radius: 16px; color: white;">
+                    <h3 style="color: white; font-size: 2rem; margin-bottom: 15px;">💡 یادتان باشد</h3>
+                    <p style="font-size: 1.3rem; line-height: 2; color: white; margin: 0;">
+                        «خانه هوشمند تنها درباره تکنولوژی نیست - بلکه درباره بهبود کیفیت زندگی انسان‌هاست»
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- End slide -->
+        <div class="slide title-slide">
+            <div class="icon" style="font-size: 6rem;">✨</div>
+            <h1 class="main-title" style="font-size: 3.5rem;">پایان پرزنتیشن</h1>
+            <p class="subtitle" style="font-size: 1.5rem; margin-top: 30px;">تشکر از توجه شما</p>
+        </div>
+    </div>
+
+    <!-- Navigation Controls -->
+    <div class="nav-controls">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">❮</button>
+        <span class="slide-counter" id="slideCounter">1 / 13</span>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">❯</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const progressBar = document.getElementById('progressBar');
+
+        function showSlide(n) {
+            if (n >= totalSlides) {
+                currentSlide = totalSlides - 1;
+            } else if (n < 0) {
+                currentSlide = 0;
+            } else {
+                currentSlide = n;
+            }
+
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide].classList.add('active');
+
+            // Update counter
+            document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+
+            // Update progress bar
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            progressBar.style.width = progress + '%';
+
+            // Update button states
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+
+            // Scroll to top of slide content
+            const activeSlide = slides[currentSlide];
+            const slideContent = activeSlide.querySelector('.slide-content');
+            if (slideContent) {
+                slideContent.scrollTop = 0;
+            }
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+                changeSlide(-1); // RTL: right goes to previous
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+                changeSlide(1); // RTL: left goes to next
+            } else if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                changeSlide(1);
+            }
+        });
+
+        // Click navigation (except on buttons and links)
+        //document.addEventListener('click', (e) => {
+        //    if (!e.target.closest('.nav-controls') && !e.target.closest('button') && !e.target.closest('a')) {
+        //        changeSlide(1);
+        //    }
+        //});
+
+        // Initialize
+        showSlide(0);
+    </script>
+</body>
+</html>
