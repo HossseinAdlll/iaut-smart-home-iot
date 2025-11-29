@@ -2,7 +2,9 @@
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
     <title>خانه هوشمند - پرزنتیشن اینترنت اشیا</title>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;900&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
@@ -10,6 +12,14 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+            -moz-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+            text-size-adjust: 100%;
         }
 
         :root {
@@ -89,6 +99,40 @@
             overflow-y: auto;
         }
 
+        @media (max-width: 1400px) {
+            .slide {
+                padding: 30px 40px;
+                border-radius: 16px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .slide {
+                width: 94vw;
+                height: 92vh;
+                padding: 25px 35px;
+                border-radius: 14px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                width: 96vw;
+                height: 94vh;
+                padding: 20px 25px;
+                border-radius: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .slide {
+                width: 98vw;
+                height: 96vh;
+                padding: 15px 20px;
+                border-radius: 10px;
+            }
+        }
+
         .slide.active {
             display: flex;
             opacity: 1;
@@ -102,7 +146,7 @@
         }
 
         .slide-title {
-            font-size: 2.8rem;
+            font-size: clamp(1.5rem, 4vw, 2.8rem);
             font-weight: 900;
             color: var(--primary-dark);
             margin-bottom: 12px;
@@ -110,7 +154,7 @@
         }
 
         .slide-subtitle {
-            font-size: 1.3rem;
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
             color: #64748b;
             font-weight: 400;
         }
@@ -119,10 +163,17 @@
             flex: 1;
             overflow-y: auto;
             padding-left: 5px;
+            padding-bottom: 80px; /* Prevent content from being hidden behind nav */
+        }
+
+        @media (max-width: 768px) {
+            .slide-content {
+                padding-bottom: 100px;
+            }
         }
 
         .slide-content::-webkit-scrollbar {
-            width: 8px;
+            width: 6px;
         }
 
         .slide-content::-webkit-scrollbar-track {
@@ -135,18 +186,24 @@
             border-radius: 10px;
         }
 
+        @media (max-width: 768px) {
+            .slide-content::-webkit-scrollbar {
+                width: 4px;
+            }
+        }
+
         h3 {
-            font-size: 1.8rem;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
             color: var(--primary);
-            margin: 30px 0 18px 0;
+            margin: clamp(15px, 4vw, 30px) 0 clamp(10px, 2vw, 18px) 0;
             font-weight: 700;
         }
 
         p, li {
-            font-size: 1.15rem;
+            font-size: clamp(0.9rem, 2vw, 1.15rem);
             line-height: 1.9;
             color: var(--text-dark);
-            margin-bottom: 14px;
+            margin-bottom: clamp(8px, 2vw, 14px);
         }
 
         ul {
@@ -187,10 +244,19 @@
             border-radius: 12px;
             overflow: hidden;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            font-size: clamp(0.85rem, 1.8vw, 1rem);
+        }
+
+        @media (max-width: 768px) {
+            table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
         }
 
         th, td {
-            padding: 18px 20px;
+            padding: clamp(10px, 2vw, 18px) clamp(12px, 2.5vw, 20px);
             text-align: right;
             border-bottom: 1px solid #e2e8f0;
         }
@@ -199,7 +265,7 @@
             background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
             color: white;
             font-weight: 700;
-            font-size: 1.1rem;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
         }
 
         tr:nth-child(even) {
@@ -240,61 +306,87 @@
             display: flex;
             justify-content: space-around;
             align-items: center;
-            padding: 25px;
+            padding: clamp(15px, 3vw, 25px);
             background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
             border-radius: 16px;
             margin: 22px 0;
+            flex-wrap: wrap;
+            gap: clamp(10px, 2vw, 15px);
         }
 
         .layer-box {
             background: white;
-            padding: 20px 30px;
+            padding: clamp(15px, 2.5vw, 20px) clamp(20px, 3vw, 30px);
             border-radius: 12px;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
             text-align: center;
-            min-width: 140px;
+            min-width: clamp(100px, 20vw, 140px);
             transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .layer-box:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.2);
+            flex: 1;
+            min-width: min(140px, 100%);
         }
 
         .layer-box h4 {
             color: var(--primary);
-            font-size: 1.1rem;
-            margin-bottom: 8px;
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            margin-bottom: clamp(6px, 1.5vw, 8px);
         }
 
         .layer-box p {
-            font-size: 0.95rem;
+            font-size: clamp(0.8rem, 1.8vw, 0.95rem);
             color: #64748b;
             margin: 0;
         }
 
         .arrow {
-            font-size: 2rem;
+            font-size: clamp(1.5rem, 3vw, 2rem);
             color: var(--primary-light);
-            margin: 0 10px;
+            margin: 0 clamp(5px, 1.5vw, 10px);
+        }
+
+        @media (max-width: 768px) {
+            .architecture-diagram {
+                flex-direction: column;
+            }
+            
+            .arch-arrow {
+                font-size: 0 !important;
+            }
+            
+            .arch-arrow::before {
+                content: '↓';
+                font-size: clamp(1.5rem, 3vw, 2rem);
+                color: var(--primary-light);
+            }
         }
 
         /* Navigation controls */
         .nav-controls {
             position: fixed;
-            bottom: 40px;
+            bottom: clamp(20px, 4vw, 40px);
             left: 50%;
             transform: translateX(-50%);
             display: flex;
             align-items: center;
-            gap: 20px;
+            gap: clamp(10px, 2vw, 20px);
             z-index: 100;
             background: rgba(15, 23, 42, 0.15);
-            padding: 15px 30px;
+            padding: clamp(10px, 2vw, 15px) clamp(20px, 4vw, 30px);
             border-radius: 50px;
             backdrop-filter: blur(10px);
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
             transition: all 0.3s ease;
+            pointer-events: auto;
+        }
+
+        .nav-controls.scrolled {
+            bottom: clamp(60px, 8vw, 80px);
+        }
+
+        @media (min-width: 1024px) {
+            .nav-controls.scrolled {
+                bottom: 50px;
+            }
         }
 
         .nav-controls:hover {
@@ -306,10 +398,10 @@
             background: var(--primary);
             color: white;
             border: none;
-            width: 50px;
-            height: 50px;
+            width: clamp(40px, 8vw, 50px);
+            height: clamp(40px, 8vw, 50px);
             border-radius: 50%;
-            font-size: 1.5rem;
+            font-size: clamp(1.2rem, 2.5vw, 1.5rem);
             cursor: pointer;
             transition: all 0.3s;
             display: flex;
@@ -336,9 +428,9 @@
 
         .slide-counter {
             color: white;
-            font-size: 1.1rem;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
             font-weight: 600;
-            min-width: 80px;
+            min-width: clamp(60px, 12vw, 80px);
             text-align: center;
             opacity: 0.5;
             transition: opacity 0.3s;
@@ -381,7 +473,7 @@
         }
 
         .title-slide .main-title {
-            font-size: 4.5rem;
+            font-size: clamp(2rem, 6vw, 4.5rem);
             font-weight: 900;
             margin-bottom: 20px;
             text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
@@ -389,15 +481,15 @@
         }
 
         .title-slide .subtitle {
-            font-size: 2rem;
+            font-size: clamp(1.2rem, 3vw, 2rem);
             font-weight: 300;
             opacity: 0.95;
             animation: fadeInUp 1s ease-out 0.2s both;
         }
 
         .title-slide .icon {
-            font-size: 5rem;
-            margin-bottom: 30px;
+            font-size: clamp(3rem, 8vw, 5rem);
+            margin-bottom: clamp(20px, 4vw, 30px);
             animation: bounceIn 1s ease-out 0.4s both;
         }
 
@@ -441,7 +533,7 @@
         /* Smart home system diagram */
         .system-diagram {
             background: white;
-            padding: 30px;
+            padding: clamp(20px, 4vw, 30px);
             border-radius: 16px;
             margin: 22px 0;
             box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
@@ -451,34 +543,30 @@
             display: flex;
             justify-content: space-around;
             align-items: center;
-            margin: 20px 0;
+            margin: clamp(12px, 3vw, 20px) 0;
             flex-wrap: wrap;
-            gap: 18px;
+            gap: clamp(12px, 2.5vw, 18px);
         }
 
         .device-icon {
             background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
-            padding: 20px;
+            padding: clamp(15px, 2.5vw, 20px);
             border-radius: 12px;
             text-align: center;
-            min-width: 120px;
+            min-width: clamp(90px, 18vw, 120px);
             transition: all 0.3s;
             border: 2px solid transparent;
-        }
-
-        .device-icon:hover {
-            border-color: var(--primary);
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.2);
+            flex: 1;
+            max-width: 150px;
         }
 
         .device-icon .emoji {
-            font-size: 3rem;
-            margin-bottom: 10px;
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: clamp(8px, 1.5vw, 10px);
         }
 
         .device-icon .label {
-            font-size: 0.95rem;
+            font-size: clamp(0.85rem, 1.8vw, 0.95rem);
             color: var(--text-dark);
             font-weight: 600;
         }
@@ -486,16 +574,27 @@
         .hub-center {
             background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
             color: white;
-            padding: 30px;
+            padding: clamp(20px, 4vw, 30px);
             border-radius: 50%;
-            width: 180px;
-            height: 180px;
+            width: clamp(140px, 25vw, 180px);
+            height: clamp(140px, 25vw, 180px);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             box-shadow: 0 10px 40px rgba(59, 130, 246, 0.4);
             animation: pulse 3s infinite;
+            margin: 0 auto;
+        }
+
+        .hub-center .emoji {
+            font-size: clamp(3rem, 6vw, 4rem);
+            margin-bottom: clamp(8px, 1.5vw, 10px);
+        }
+
+        .hub-center .label {
+            font-size: clamp(1rem, 2vw, 1.1rem);
+            font-weight: 700;
         }
 
         @keyframes pulse {
@@ -507,27 +606,124 @@
             }
         }
 
-        .hub-center .emoji {
-            font-size: 4rem;
-            margin-bottom: 10px;
+        .device-icon:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.2);
         }
 
-        .hub-center .label {
-            font-size: 1.1rem;
+        .layer-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.2);
+        }
+
+        /* HCL Lighting Timeline */
+        .hcl-timeline {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: clamp(20px, 4vw, 30px) 0;
+            flex-wrap: wrap;
+            gap: clamp(15px, 3vw, 20px);
+        }
+
+        .hcl-period {
+            text-align: center;
+            flex: 1;
+            min-width: min(200px, 100%);
+        }
+
+        .hcl-box {
+            padding: clamp(15px, 3vw, 20px);
+            border-radius: 12px;
+            transition: transform 0.3s;
+        }
+
+        .hcl-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .hcl-box h4 {
+            margin-bottom: clamp(8px, 1.5vw, 10px);
+            font-size: clamp(1rem, 2vw, 1.2rem);
             font-weight: 700;
+        }
+
+        .hcl-temp {
+            margin: 0;
+            font-weight: 600;
+            font-size: clamp(0.9rem, 1.8vw, 1rem);
+        }
+
+        .hcl-desc {
+            margin: clamp(5px, 1vw, 8px) 0 0 0;
+            font-size: clamp(0.85rem, 1.6vw, 0.95rem);
+            color: #475569;
+        }
+
+        .hcl-morning {
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+        }
+
+        .hcl-morning h4 {
+            color: #0369a1;
+        }
+
+        .hcl-noon {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        }
+
+        .hcl-noon h4 {
+            color: #92400e;
+        }
+
+        .hcl-night {
+            background: linear-gradient(135deg, #fed7aa 0%, #fdba74 100%);
+        }
+
+        .hcl-night h4 {
+            color: #9a3412;
+        }
+
+        .hcl-arrow {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--primary);
+            margin: 0 clamp(5px, 1vw, 10px);
+        }
+
+        @media (max-width: 768px) {
+            .hcl-timeline {
+                flex-direction: column;
+            }
+
+            .hcl-arrow {
+                transform: rotate(90deg);
+                margin: clamp(10px, 2vw, 15px) 0;
+            }
+
+            .hcl-period {
+                width: 100%;
+                max-width: 350px;
+            }
         }
 
         /* Key feature badges */
         .feature-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 18px;
+            grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+            gap: clamp(12px, 2vw, 18px);
             margin: 22px 0;
+        }
+
+        @media (max-width: 768px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         .feature-card {
             background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-            padding: 22px;
+            padding: clamp(15px, 3vw, 22px);
             border-radius: 12px;
             border-right: 4px solid var(--accent);
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
@@ -540,19 +736,19 @@
         }
 
         .feature-card .icon {
-            font-size: 2.5rem;
-            margin-bottom: 15px;
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            margin-bottom: clamp(10px, 2vw, 15px);
         }
 
         .feature-card h4 {
             color: var(--primary);
-            font-size: 1.3rem;
-            margin-bottom: 10px;
+            font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+            margin-bottom: clamp(8px, 1.5vw, 10px);
         }
 
         .feature-card p {
             color: #64748b;
-            font-size: 1rem;
+            font-size: clamp(0.9rem, 1.8vw, 1rem);
             line-height: 1.6;
         }
 
@@ -582,52 +778,105 @@
         }
 
         /* Responsive design */
+        @media (max-width: 1400px) {
+            .slide-header {
+                margin-bottom: 25px;
+            }
+        }
+
         @media (max-width: 1024px) {
-            .slide {
-                padding: 30px 40px;
+            .slide-header {
+                margin-bottom: 20px;
             }
             
-            .slide-title {
-                font-size: 2.2rem;
+            .feature-grid {
+                grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
             }
-
-            .title-slide .main-title {
-                font-size: 3.5rem;
+            
+            h3 {
+                margin-top: 20px;
             }
         }
 
         @media (max-width: 768px) {
-            .slide {
-                padding: 25px;
-                width: 95vw;
-                height: 95vh;
+            body {
+                font-size: 14px;
             }
-
-            .slide-title {
-                font-size: 1.8rem;
+            
+            .slide-header {
+                margin-bottom: 18px;
+                padding-right: 15px;
+                border-right-width: 4px;
             }
-
-            .title-slide .main-title {
-                font-size: 2.5rem;
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
             }
-
+            
+            .architecture-diagram {
+                padding: 15px;
+            }
+            
+            .system-diagram {
+                padding: 15px;
+            }
+            
             h3 {
-                font-size: 1.4rem;
+                margin-top: 15px;
+                margin-bottom: 10px;
             }
+            
+            li {
+                padding-right: 25px;
+            }
+            
+            .highlight-box, .warning-box, .danger-box, .success-box {
+                padding: 15px;
+                margin: 15px 0;
+            }
+        }
 
-            p, li {
+        @media (max-width: 480px) {
+            .slide-header {
+                margin-bottom: 15px;
+                padding-right: 12px;
+            }
+            
+            .particle {
+                display: none;
+            }
+            
+            li::before {
                 font-size: 1rem;
             }
-
-            .nav-controls {
-                bottom: 20px;
-                padding: 10px 20px;
+            
+            .feature-card {
+                padding: 15px;
             }
+            
+            .device-icon {
+                min-width: 80px;
+                padding: 12px;
+            }
+            
+            .hub-center {
+                width: 120px;
+                height: 120px;
+            }
+        }
 
-            .nav-btn {
-                width: 40px;
-                height: 40px;
-                font-size: 1.2rem;
+        @media (max-height: 600px) and (orientation: landscape) {
+            .slide {
+                padding: 15px 25px;
+            }
+            
+            h3 {
+                margin: 10px 0 8px 0;
+            }
+            
+            p, li {
+                margin-bottom: 6px;
             }
         }
     </style>
@@ -654,11 +903,11 @@
             <p class="subtitle">تحقیق جامع و تخصصی - اینترنت اشیا (IoT)</p>
             <p class="subtitle" style="font-size: 1.3rem; margin-top: 30px;">Smart Home: The Future of Living</p>
             
-            <div style="margin-top: 60px; background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(10px); padding: 30px; border-radius: 16px; max-width: 700px; margin-left: auto; margin-right: auto;">
-                <p style="font-size: 1.4rem; font-weight: 700; margin-bottom: 20px; opacity: 1;">دانشگاه آزاد اسلامی واحد تبریز</p>
-                <p style="font-size: 1.2rem; font-weight: 600; margin-bottom: 25px; opacity: 0.95;">درس: اینترنت اشیا</p>
-                <p style="font-size: 1.1rem; font-weight: 600; margin-bottom: 12px; opacity: 0.9;">اعضای تیم:</p>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 1.05rem; opacity: 0.95;">
+            <div style="margin-top: clamp(30px, 8vw, 60px); background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(10px); padding: clamp(20px, 4vw, 30px); border-radius: 16px; max-width: min(700px, 90%); margin-left: auto; margin-right: auto;">
+                <p style="font-size: clamp(1.1rem, 2.5vw, 1.4rem); font-weight: 700; margin-bottom: clamp(15px, 3vw, 20px); opacity: 1;">دانشگاه آزاد اسلامی واحد تبریز</p>
+                <p style="font-size: clamp(1rem, 2.2vw, 1.2rem); font-weight: 600; margin-bottom: clamp(18px, 3.5vw, 25px); opacity: 0.95;">درس: اینترنت اشیا</p>
+                <p style="font-size: clamp(0.95rem, 2vw, 1.1rem); font-weight: 600; margin-bottom: clamp(10px, 2vw, 12px); opacity: 0.9;">اعضای تیم:</p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: clamp(8px, 1.5vw, 10px); font-size: clamp(0.9rem, 1.8vw, 1.05rem); opacity: 0.95;">
                     <p style="margin: 0;">حسین عدل‌آوران</p>
                     <p style="margin: 0;">فراز بهجت</p>
                     <p style="margin: 0;">آرتین آروینی</p>
@@ -797,25 +1046,25 @@
                         <p>Perception</p>
                         <p style="font-size: 0.85rem; margin-top: 5px;">سنسورها</p>
                     </div>
-                    <div class="arrow">←</div>
+                    <div class="arrow arch-arrow">←</div>
                     <div class="layer-box">
                         <h4>لایه شبکه</h4>
                         <p>Network</p>
                         <p style="font-size: 0.85rem; margin-top: 5px;">انتقال داده</p>
                     </div>
-                    <div class="arrow">←</div>
+                    <div class="arrow arch-arrow">←</div>
                     <div class="layer-box">
                         <h4>لایه پردازش</h4>
                         <p>Processing</p>
                         <p style="font-size: 0.85rem; margin-top: 5px;">تحلیل</p>
                     </div>
-                    <div class="arrow">←</div>
+                    <div class="arrow arch-arrow">←</div>
                     <div class="layer-box">
                         <h4>لایه کاربرد</h4>
                         <p>Application</p>
                         <p style="font-size: 0.85rem; margin-top: 5px;">سرویس‌ها</p>
                     </div>
-                    <div class="arrow">←</div>
+                    <div class="arrow arch-arrow">←</div>
                     <div class="layer-box">
                         <h4>کسب‌وکار</h4>
                         <p>Business</p>
@@ -1177,39 +1426,39 @@
                 <h3 style="margin-top: 40px;">💡 روشنایی متمرکز بر انسان (HCL)</h3>
                 
                 <div class="system-diagram">
-                    <h4 style="text-align: center; color: var(--primary); margin-bottom: 25px; font-size: 1.4rem;">
+                    <h4 style="text-align: center; color: var(--primary); margin-bottom: clamp(15px, 3vw, 25px); font-size: clamp(1.1rem, 2.5vw, 1.4rem);">
                         تنظیم نور بر اساس ریتم شبانه‌روزی (Circadian Rhythm)
                     </h4>
                     
-                    <div style="display: flex; justify-content: space-around; align-items: center; margin: 30px 0;">
-                        <div style="text-align: center;">
-                            <div style="font-size: 4rem; margin-bottom: 10px;">🌅</div>
-                            <div style="background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%); padding: 20px; border-radius: 12px;">
-                                <h4 style="color: #0369a1; margin-bottom: 10px;">صبح (6-12)</h4>
-                                <p style="margin: 0; font-weight: 600;">نور سرد (5000-6500K)</p>
-                                <p style="margin: 5px 0 0 0; font-size: 0.95rem; color: #475569;">افزایش هوشیاری و تمرکز</p>
+                    <div class="hcl-timeline">
+                        <div class="hcl-period">
+                            <div style="font-size: clamp(3rem, 6vw, 4rem); margin-bottom: clamp(8px, 1.5vw, 10px);">🌅</div>
+                            <div class="hcl-box hcl-morning">
+                                <h4>صبح (6-12)</h4>
+                                <p class="hcl-temp">نور سرد (5000-6500K)</p>
+                                <p class="hcl-desc">افزایش هوشیاری و تمرکز</p>
                             </div>
                         </div>
 
-                        <div style="font-size: 3rem; color: var(--primary);">→</div>
+                        <div class="hcl-arrow">→</div>
 
-                        <div style="text-align: center;">
-                            <div style="font-size: 4rem; margin-bottom: 10px;">☀️</div>
-                            <div style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); padding: 20px; border-radius: 12px;">
-                                <h4 style="color: #92400e; margin-bottom: 10px;">ظهر (12-17)</h4>
-                                <p style="margin: 0; font-weight: 600;">نور خنثی (4000-5000K)</p>
-                                <p style="margin: 5px 0 0 0; font-size: 0.95rem; color: #475569;">حفظ انرژی و بهره‌وری</p>
+                        <div class="hcl-period">
+                            <div style="font-size: clamp(3rem, 6vw, 4rem); margin-bottom: clamp(8px, 1.5vw, 10px);">☀️</div>
+                            <div class="hcl-box hcl-noon">
+                                <h4>ظهر (12-17)</h4>
+                                <p class="hcl-temp">نور خنثی (4000-5000K)</p>
+                                <p class="hcl-desc">حفظ انرژی و بهره‌وری</p>
                             </div>
                         </div>
 
-                        <div style="font-size: 3rem; color: var(--accent);">→</div>
+                        <div class="hcl-arrow">→</div>
 
-                        <div style="text-align: center;">
-                            <div style="font-size: 4rem; margin-bottom: 10px;">🌙</div>
-                            <div style="background: linear-gradient(135deg, #fed7aa 0%, #fdba74 100%); padding: 20px; border-radius: 12px;">
-                                <h4 style="color: #9a3412; margin-bottom: 10px;">شب (17-22)</h4>
-                                <p style="margin: 0; font-weight: 600;">نور گرم (2700-3000K)</p>
-                                <p style="margin: 5px 0 0 0; font-size: 0.95rem; color: #475569;">آمادگی برای خواب بهتر</p>
+                        <div class="hcl-period">
+                            <div style="font-size: clamp(3rem, 6vw, 4rem); margin-bottom: clamp(8px, 1.5vw, 10px);">🌙</div>
+                            <div class="hcl-box hcl-night">
+                                <h4>شب (17-22)</h4>
+                                <p class="hcl-temp">نور گرم (2700-3000K)</p>
+                                <p class="hcl-desc">آمادگی برای خواب بهتر</p>
                             </div>
                         </div>
                     </div>
@@ -1626,7 +1875,7 @@
         <!-- End slide -->
         <div class="slide title-slide">
             <div class="icon" style="font-size: 6rem;">✨</div>
-            <h1 class="main-title" style="font-size: 3.5rem;">پایان پرزنتیشن</h1>
+            <h1 class="main-title" style="font-size: 3.5rem;">پایان</h1>
             <p class="subtitle" style="font-size: 1.5rem; margin-top: 30px;">تشکر از توجه شما</p>
         </div>
     </div>
@@ -1672,6 +1921,31 @@
             const slideContent = activeSlide.querySelector('.slide-content');
             if (slideContent) {
                 slideContent.scrollTop = 0;
+                
+                // Remove previous scroll listeners
+                const allSlideContents = document.querySelectorAll('.slide-content');
+                allSlideContents.forEach(sc => {
+                    sc.removeEventListener('scroll', handleSlideScroll);
+                });
+                
+                // Add scroll listener to active slide
+                slideContent.addEventListener('scroll', handleSlideScroll);
+            }
+            
+            // Reset nav position
+            const navControls = document.querySelector('.nav-controls');
+            navControls.classList.remove('scrolled');
+        }
+
+        function handleSlideScroll(e) {
+            const slideContent = e.target;
+            const navControls = document.querySelector('.nav-controls');
+            const scrollThreshold = 50; // pixels
+            
+            if (slideContent.scrollTop > scrollThreshold) {
+                navControls.classList.add('scrolled');
+            } else {
+                navControls.classList.remove('scrolled');
             }
         }
 
@@ -1691,15 +1965,36 @@
             }
         });
 
-        // Click navigation (except on buttons and links)
-        //document.addEventListener('click', (e) => {
-        //    if (!e.target.closest('.nav-controls') && !e.target.closest('button') && !e.target.closest('a')) {
-        //        changeSlide(1);
-        //    }
-        //});
-
         // Initialize
         showSlide(0);
+
+        // Touch gesture support for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const minSwipeDistance = 50;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, { passive: true });
+
+        function handleSwipe() {
+            const swipeDistance = touchEndX - touchStartX;
+            
+            if (Math.abs(swipeDistance) > minSwipeDistance) {
+                if (swipeDistance > 0) {
+                    // Swipe right - go to previous slide (RTL)
+                    changeSlide(-1);
+                } else {
+                    // Swipe left - go to next slide (RTL)
+                    changeSlide(1);
+                }
+            }
+        }
     </script>
 </body>
 </html>
